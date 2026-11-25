@@ -32,7 +32,7 @@ skill writes documents only.
    than eight means the spec is two initiatives.
 3. Propose the table (id, name, goal in one line, depends on, sessions) and the order **before
    writing the docs**; take the owner's changes. If any slicing choice is a real decision (what
-   comes first, what is left out), it goes to `docs/DECISIONS.md`.
+   comes first, what is left out), it goes to the initiative's decisions file.
 
 ## Write
 

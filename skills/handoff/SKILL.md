@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Close a work session properly — update the phase doc (Status, criteria, Handoff), PROGRESS (row, Next, log), CHANGELOG, DECISIONS, the owner's TODO and BACKLOG; run the checks; review the diff; commit on the right branch, push, open the pull request if the project uses them; leave a note the next session can start from. Use at the end of any phase session, when the user says wrap up, hand off, stop here, or when the context is getting long.
+description: Close a work session properly — update the phase doc (Status, criteria, Handoff), PROGRESS (row, Next, log), CHANGELOG, the decisions, the owner's TODO and BACKLOG; run the checks; review the diff; commit on the right branch, push, open the pull request if the project uses them; leave a note the next session can start from. Use at the end of any phase session, when the user says wrap up, hand off, stop here, or when the context is getting long.
 argument-hint: "[initiative] [phase id]"
 ---
 
@@ -37,7 +37,9 @@ The first two always. The rest only when there is something to add; do not open 
    beside it and say so at the top.
 3. **CHANGELOG.md**: an entry on top only when the product changed, written for a reader who does
    not read code: what is different now, why, and the phase.
-4. **docs/DECISIONS.md**: every ruling the owner made this session, newest first, next free id.
+4. **Decisions**: every ruling the owner made this session, in the initiative's decisions file (or
+   `docs/DECISIONS.md`; the conventions' Decisions), newest first, the next free id; one that changes
+   an older ruling adds the "Changed by" line to it.
 5. **docs/TODO-<Owner>.md**: a dated section on top, one line per thing only the owner can do now,
    pointing at the phase's "Your turn" for the steps; done items struck through with what happened.
 6. **docs/BACKLOG.md**: ideas parked this session, with their revival trigger.

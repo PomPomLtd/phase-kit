@@ -90,7 +90,8 @@ it is expected to take, so it tracks the work left rather than the rows on the b
 | `docs/phases/<name>/README.md` | The phase table and the order. |
 | `docs/phases/<name>/PROGRESS.md` | Status per phase, what is next, the session log. The first thing a session reads. |
 | `docs/phases/<name>/phase-A-….md` | One phase: the plan in front, the handoff at the back. |
-| `docs/DECISIONS.md` | Every ruling, numbered `D-001`, `D-002`…, with who, when and why. |
+| `docs/decisions/<name>.md` | Every ruling of one initiative, numbered `D-<name>-1`, `D-<name>-2`…, with who, when and why. |
+| `docs/DECISIONS.md` | The rulings that belong to no initiative, `D-001`…; in projects older than 0.4.0, every ruling. |
 | `docs/BACKLOG.md` | Ideas for later, each with what would make it worth doing. |
 | `docs/TODO-<You>.md` | What only you can do: look at the app, create an account, decide something. |
 | `CHANGELOG.md` | What shipped, in plain words. |

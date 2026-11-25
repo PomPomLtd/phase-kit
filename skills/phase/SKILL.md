@@ -63,7 +63,7 @@ differs, not with a copy of the plan, add the `**Review level**` line, and set t
 Small commits with conventional messages, no AI attribution; the checks green before each one.
 Every behaviour ships with its test in the same commit. Tick each task in the doc as it finishes
 and give the owner the board's one-line update. Stay inside Out of scope: an idea that does not fit
-goes to `docs/BACKLOG.md`, a question to the owner, a decision to `docs/DECISIONS.md`. A step only the
+goes to `docs/BACKLOG.md`, a question to the owner, a decision to the decisions file. A step only the
 owner can do goes on their list, and the build carries on with whatever does not depend on it. After
 three failed attempts at one thing: stop, write down what failed, reassess. A phase that grows beyond
 a session is split, and the split recorded.

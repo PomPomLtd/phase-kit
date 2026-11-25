@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.4.0 — 2026-11-26
+
+One decisions file per project stopped working once several sessions ran on branches at once
+(sold-ios: 284 decisions in three weeks). Parallel branches took the same numbers, every merge
+collided at the top of the file, and no session read its 3,000 lines.
+
+- **Decisions per initiative**: each initiative keeps its rulings in `docs/decisions/<initiative>.md`
+  with ids of its own (`D-shop-1`, `D-shop-2`…); the rulings that belong to no initiative stay in
+  `docs/DECISIONS.md` (`D-001`…). `/kit-setup` gives new projects this layout; a project chooses
+  with the new **Decisions** line of its Workflow section, and one without the line keeps one file,
+  as before.
+- **Moving over** is a change of that line: the ids a project has keep their meaning and are never
+  renumbered, and it may keep one initiative (usually its first) in `docs/DECISIONS.md`.
+- **"Changed by"**: an old decision that a newer one changes gets one line pointing at it, the only
+  edit an old entry ever gets.
+- **The next id** is checked on every unmerged branch and uncommitted working tree before it is taken.
+
 ## 0.3.0 — 2026-10-31
 
 Reviews were taking up to 20 minutes each on work that did not need them, and the owner's steps were

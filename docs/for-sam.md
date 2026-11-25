@@ -16,8 +16,11 @@ What the kit took from each project, what it changes, and how to use it in the e
 - **Paths are a setting**, not a convention: `CLAUDE.md` › Workflow (phase-kit) names where specs,
   phases, decisions, backlog, the owner's TODO and the changelog live. New projects get `docs/…`;
   k4 keeps `_SPECS/`, batzen `docs/specs/phase-N/`, selnau `docs/phases/` as they are.
-- **Decisions are one sequence per project** (`D-001`…) in `docs/DECISIONS.md`, instead of
-  batzen's `D-14.1-a` or k4's `D1…D19` inside each spec. Simpler to cite, no renumbering.
+- **Decisions are one sequence per initiative** (`D-shop-1`…) in `docs/decisions/<initiative>.md`,
+  with the rulings that belong to no initiative in `docs/DECISIONS.md` (`D-001`…), instead of
+  batzen's `D-14.1-a` or k4's `D1…D19` inside each spec. Until 0.4.0 it was one sequence per
+  project; in sold-ios, parallel branches then took the same numbers and every merge collided at
+  the top of one 3,000-line file. Still simple to cite, never renumbered.
 - **"Your turn" replaces "Manual stop" / "Sam verification"**, written for someone who does not
   read code. Same thing.
 - **Branching is a setting** (`main directly` / phase branches / pull requests) and the handoff

@@ -49,7 +49,8 @@ Only what applies, one line each, in the same commit:
 
 - `CHANGELOG.md`, if the project has one and a user would notice.
 - The phase doc's Handoff, if this touches a phase in progress.
-- `docs/DECISIONS.md` and the spec line, if the owner made a ruling or this changes what a confirmed
+- The decisions file (the conventions' Decisions) and the spec line, if the owner made a ruling or
+  this changes what a confirmed
   spec promises.
 
 No PROGRESS entry, no TODO, no board: a quick change does not move a phase.

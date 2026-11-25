@@ -40,7 +40,8 @@ The vocabulary every skill uses. A project's own rules (checks, owner, deploy) l
 | `docs/phases/<initiative>/README.md` | The phase table, the order, the calendar, conventions. | `/phases` |
 | `docs/phases/<initiative>/PROGRESS.md` | Status per phase, the **Next** pointer, open items, the log (newest first). "An outdated PROGRESS is a bug." | every phase session |
 | `docs/phases/<initiative>/phase-<id>-<slug>.md` | One phase: plan-mode-ready in front, the Handoff at the back. | `/phases`, then `/phase` |
-| `docs/DECISIONS.md` | Rulings, `D-001`… newest first, dated and attributed. | anyone who decides |
+| `docs/decisions/<initiative>.md` | An initiative's rulings, `D-<initiative>-1`… newest first, dated and attributed (Decisions, below). | anyone who decides |
+| `docs/DECISIONS.md` | Rulings that belong to no initiative, `D-001`…; in a one-file project, every ruling. | anyone who decides |
 | `docs/BACKLOG.md` | Parked ideas with a revival trigger. | `/backlog`, close-outs |
 | `docs/TODO-<OWNER>.md` | What only the owner can do; newest section first, done items struck through. | close-outs |
 | `CHANGELOG.md` | What shipped, for a reader who does not read code. Newest first. | close-outs |
@@ -124,11 +125,37 @@ Every doc costs time to write and is read again at the start of a session.
 
 ## Decisions
 
-`D-001`, `D-002`, … per project, in `docs/DECISIONS.md`, newest first. An entry has a title, who
-decided and when, which initiative and phase, what was decided, what the alternatives were, and
-why. Specs cite them (§3), phase docs cite them, commits may cite them (`feat(shop): … (D-014)`).
-A decision is changed by a new entry naming the old one. The owner's words are quoted, not
+Every ruling is written down once, newest first: a title, who decided and when, which initiative
+and phase, what was decided, what the alternatives were, and why. The owner's words are quoted, not
 paraphrased, where the wording matters.
+
+**Where** (the project's `CLAUDE.md` › Workflow › Decisions says which; a project without that line
+has one file):
+
+- **Per initiative** (the default for new projects): `docs/decisions/<initiative>.md`, made with the
+  initiative's first decision, ids `D-<initiative>-1`, `D-<initiative>-2`, … counted per initiative
+  (`D-shop-3`). Rulings that belong to no initiative (a rule for the whole project, its stack, an
+  owner's standing preference) go to `docs/DECISIONS.md` with plain `D-001`, `D-002`, …. Sessions on
+  different initiatives then never share a counter or a file: parallel branches neither take the same
+  number nor collide at the top of one file.
+- **One file**: every ruling in `docs/DECISIONS.md`, `D-001`, `D-002`, … per project.
+
+A project moves from one file to per initiative by changing its Workflow line. The ids it has keep
+their meaning and are never renumbered; `docs/DECISIONS.md` carries on for the rulings that belong to
+no initiative, and the Workflow line may keep one initiative there as well (usually the first, the
+one the project is).
+
+**The next id**: the highest in that file, plus one. Where sessions run in parallel (two phase
+branches of one initiative, or a ruling for the whole project), first look at the same file on every
+unmerged branch and in any uncommitted working tree (`git show <branch>:<file>`); never take a number
+another branch holds.
+
+**Citing**: always the full id, in specs (§3), phase docs, handoffs and commits
+(`feat(shop): … (D-shop-3)`).
+
+**Changing one**: a new entry names the old one ("changes D-shop-3"), and the old entry gets one line
+at its end, `**Changed by**: D-… (date)`: the only edit an old entry ever gets, so nobody follows a
+ruling that no longer holds.
 
 Open questions are asked with concrete options and a recommendation, batched, through
 AskUserQuestion when it exists; never as open-ended essays. The answer becomes a decision at once.

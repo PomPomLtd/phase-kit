@@ -23,7 +23,8 @@ catch (conventions, "Two lanes") gets that said and `/quick` offered instead.
 
 ## Writing a new spec
 
-1. **Orient.** Read the existing specs, `docs/DECISIONS.md`, `docs/BACKLOG.md` and, for an existing
+1. **Orient.** Read the existing specs, the decisions (`docs/DECISIONS.md`, and for a revision the
+   initiative's own file), `docs/BACKLOG.md` and, for an existing
    project, the code the initiative touches (use subagents for a wide look; read the key files
    yourself). Research what the spec needs (a library, a service, a rule) and say what you found;
    verify against current docs, not memory.
@@ -35,8 +36,10 @@ catch (conventions, "Two lanes") gets that said and `/quick` offered instead.
    would not change the build.
 3. **Write** `docs/specs/<initiative>.md` from the template, status `draft`, sized to the work: a
    small initiative is a page, and a section that does not apply is left out (the others keep their
-   numbers). Decisions the owner took in the interview go into §3 **and**
-   `docs/DECISIONS.md` (next free `D-` number, newest first). What the owner declined goes to
+   numbers). Decisions the owner took in the interview go into §3 **and** the decisions file,
+   newest first (per initiative: `docs/decisions/<initiative>.md`, made now from the template, ids
+   `D-<initiative>-1`…; one file: `docs/DECISIONS.md`, the next free `D-` number; the conventions'
+   Decisions). What the owner declined goes to
    §4 non-goals or `docs/BACKLOG.md`. Questions that are still open go to §11 with options and a
    recommendation. Write for the owner: plain words, the user's view, no code.
 4. **Show it.** Summarise the spec in a few sentences, name the open questions, and say what
@@ -48,7 +51,7 @@ catch (conventions, "Two lanes") gets that said and `/quick` offered instead.
 
 Walk the owner through §11, question by question, options and recommendation each, through
 AskUserQuestion. Each answer: strike the question through in §11 with the answer, add the decision
-to §3 and `docs/DECISIONS.md`. When §11 holds no open line: status `confirmed`, with the date; say
+to §3 and the decisions file. When §11 holds no open line: status `confirmed`, with the date; say
 that `/phases <initiative>` is next. Never flip a spec to `confirmed` with a question still open,
 and never answer a question for the owner.
 
