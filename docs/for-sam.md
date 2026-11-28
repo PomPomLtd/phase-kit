@@ -186,6 +186,95 @@ out and what to send back. At level None no subagent ran. At level light the cap
 background. A phase marked light whose runbook had you typing a migration on a live server raised itself
 to deep, and recorded why in the doc.
 
+## The design review (28 Nov 2026)
+
+From you: a senior design review that looks at what was built "with independent fresh eyes": vertical
+rhythm, white space, composition, typography, hierarchy, the priority of elements, UI and UX, and how it
+relates to the design system and its tokens. The most important points, a score per category and
+suggestions, in rounds "until the expert is happy", at a depth that suits each phase. The principle:
+"reduce to the max", Swiss, unless the project has its own direction.
+
+**Where it comes from**
+
+| Idea | From |
+|---|---|
+| A fresh senior design agent on screenshots; its findings fixed, then screenshots again | selnau, Werkschau Phase D (12 findings, all fixed) |
+| Type styles counted the way the eye counts them (size, weight and face together); every screen measured in the DOM rather than judged from the picture | k4-swisssystem's design final check (411 screenshots, each measured) |
+| Four sizes and two weights, as a rule a script can check | k4, faros (`reference/type-audit.mjs`), niklauserismann (`outsideTheTypeSystem`), selnau |
+| 390 and 1440 px as the two widths | every project's screenshot scripts |
+| No hard-coded values beside the tokens | get-sold.ch (`scripts/check-tokens.mjs`), niklauserismann, k4's design guard |
+
+**What the research said**
+
+- **The Swiss sources give few numbers, but clear ones.** Müller-Brockmann: sizes must be clearly
+  different (his example is 6 against 9 pt), never two faces of the same kind, and the gaps between
+  title, text and captions are one or more lines of text. Vignelli: "no more than two type sizes on a
+  printed page", heads and subheads in one size with the subhead in bold, a gutter the height of a line,
+  flush left. Bringhurst: 45–75 characters a line, 66 ideal. The reviewer's defaults come from these and
+  from your own projects, four of which already hold to four sizes and two weights: four sizes at most
+  (three is better), at least 1.25× apart, two weights, one family, one spacing scale, 45–75 characters.
+- **Claude is a lenient judge out of the box.** Anthropic's harness article (March 2026): it "would
+  identify legitimate issues, then talk itself into deciding they weren't a big deal". A hard threshold
+  per criterion and calibrating examples helped. So the reviewer has anchors for what each score means,
+  a good and a bad finding as an example, measurements that cap the scores, and the instruction not to
+  talk itself out of what it saw.
+- **Vision models are poor at geometry**: two edges 2 px apart or two sizes 6% apart do not show in a
+  screenshot. So `measure.mjs` counts them from the page: type styles, sizes, weights, spacing off the
+  grid, left edges and the ones a few pixels apart, colours, line lengths, contrast, small tap targets,
+  sideways scrolling.
+- **Scores are noisy** (in UICrit, seven designers rating the same screens agreed only "fairly"), and a
+  judge's scores creep up over rounds while the work does not. So the scores drive the loop, the
+  measurements keep them honest, and each later round scores what is on the screen, not the effort.
+
+**Your answers (28 Nov)**: approved at 8 of 10 or more in every category with no must fix left, at most
+three rounds, then you decide; a project's own system is held to, and cuts to it are proposed to you;
+each phase gets a design level of its own, apart from its review level; the page is measured as well as
+looked at.
+
+**How it was tested** (one run each, so these are indications):
+
+- **get-sold.ch's home page, light, round 1**: 7.1 minutes, 35 tool calls, 171,000 tokens. It held to
+  the project's system (five sizes and three weights "all within the system", so no finding on them).
+  Its four must fixes were concrete, each with file and line: feature cards set at 23–38 characters a
+  line with hyphenation in seven of eight; 6 px `mt-1.5` off the grid; the selected tour tab in the
+  button's solid navy, so it read as the call to action, and 4 px off the button's edge; footer links
+  18 px high. What the run changed in the kit: the script now scrolls each page first (lazy photos were
+  blank, and the reviewer spent minutes shooting again), and it lists small targets that pass WCAG's
+  exceptions apart (links in a sentence, or with room around them), because those footer links pass.
+- **The whole loop, headless** (`claude -p` with the kit from its folder, on a messy one-page test site
+  in `/tmp`, light): it fixed what was broken first (cards running off the phone), spawned
+  `phase-kit:design-reviewer`, and continued the same reviewer with SendMessage. Approved in round 3,
+  221 seconds in all; the review rounds took 54, 35 and 59 seconds on a page that small. Seven sizes
+  became three, four weights two, twelve colours four, and ten contrast failures none. The cuts to the
+  tokens (drop the unused grey, name the 64 px gap) came out as questions for the owner, not as edits.
+  It also proposed the Design line the project lacked.
+- **Blumerei, deep** (Craft 5 on DDEV, without a Playwright of its own, so the copy in `/tmp/pk-pw`): the
+  script took about 11 seconds a page and width. Its first runs measured Craft's debug toolbar, misread
+  `oklch()` colours as 1:1 contrast and shot a language prompt over the page, so it now hides development
+  toolbars, reads any CSS colour by painting it, and takes `--locale`.
+  - **Round 1**: 8.7 minutes, 70 tool calls. Scores 2 to 5, ten findings with file and line. No text
+    meets AA (lime on violet, 2.99:1). The desktop type scale never applies: the classes sit in
+    `@layer components`, so Tailwind 4 generates no `md:` variants. The header collides and the page
+    scrolls sideways at 768. Five greens beside the tokens. The home page opens on a greeting and eleven
+    lines instead of what and where. A delivery-postcode dialog with no way out. Two points marked for
+    the owner: cutting eight sizes to four, and one horizontal navigation instead of the side columns.
+  - **The mockup**: the colour pair, as it is against a deeper violet (4.57:1) and white text (4.76:1),
+    shot on the real pages with only the colours injected. Looking at it before showing it caught a
+    faulty option: the headline used Tailwind's `lime-400`, not the token, so it stayed lime.
+  - **Round 2**, the same reviewer with four fixes injected as CSS: 2.7 minutes, 17 tool calls. Scores
+    hardly moved (colour 3 → 4, accessibility 2 → 4); every earlier finding was marked fixed, partly,
+    not or worse; and the only new findings were the ones the fixes caused (54 px product names
+    overflowing their cards, a 108 px shop title pushing the bouquets below the first screen, the
+    footer fix moving the newsletter 24 px off the edge at 1440). That is the behaviour the harness
+    article found missing: no talking itself out of a problem, no drifting scores.
+- **iOS**, without a Mac: the code audit from `platforms.md` on sold-ios found no font or colour set
+  outside its design system (its lint holds), seven literal paddings and frames in the reports screens,
+  and its seven text styles at five sizes. Shots on a Mac are untested.
+
+**Left out on purpose**: a pixel comparison against a mockup (faros has one; it belongs to the project);
+axe and Lighthouse (the projects that use them run them in their own checks); a design gate in CI (the
+review is judgement; the checks stay the projects').
+
 ## Using it in the existing repos
 
 Each repo has its own `/phase` (k4, batzen as skills; selnau as a command). **A project skill with
@@ -198,6 +287,11 @@ the same name shadows the plugin's**, so nothing changes there until you decide 
    the initiative README's Conventions, which the kit's `/phase` reads.
 
 I would do 1 now and 2 per repo when its next initiative starts.
+
+The Workflow sections written before 0.4.0 have no **Design** line. Nothing breaks: `/design-review`
+looks for the tokens, the design doc and a screenshot script itself, and the handoff adds the line it
+had to look for. Phase docs written before 0.4.0 have no `**Design review**` line either; `/phase` picks
+the level when the plan is drafted.
 
 ## Installing it for yourself
 

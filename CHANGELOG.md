@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.5.0 — 2026-11-28
+
+Screens were judged by the session that built them, which knows what it meant and sees what it
+intended.
+
+- **`/design-review`, a senior designer's eyes**: a fresh subagent that never saw the build looks at the
+  screens at phone and desktop width, measures what they really render and reads the project's design
+  tokens. It scores nine categories out of 10 (hierarchy, typography, rhythm and white space,
+  composition, colour, the design system, states, content, accessibility) and names the points that
+  matter most, each with its fix. The session fixes them and the same reviewer looks again, until every
+  category is at 8 or more with no must fix left; after three rounds the owner decides what is left.
+- **Reduce to the max**: the project's own design direction where it has one; otherwise Swiss defaults
+  (four sizes at most, two weights, one family, one spacing scale, nothing without a job). A cut to a
+  project's design system is proposed to the owner, never made inside a phase.
+- **Measured, not guessed**: `measure.mjs` takes screen-high screenshots and counts the type styles,
+  sizes, weights, spacing off the grid, edges a few pixels apart, colours, line lengths, contrast, small
+  tap targets and sideways scrolling, with the project's own Playwright.
+- **A design level per phase**, apart from the review level: none, light (the changed screens, 5–10
+  minutes a round) or deep (every screen, state and width, 10–20 minutes a round). `/phases` proposes it,
+  the plan names it, the phase doc carries it, and the review runs before the diff review.
+- **A Design line** in the Workflow section says where the tokens, the design direction and the
+  screenshot script live. `/kit-setup` writes it; for older projects the first design review finds it.
+- **Beyond Next.js**: notes for Craft, Magento and Shopify sites, mails, PDFs and iOS apps (simulator
+  shots on a Mac, Apple's rules; elsewhere a review of the code and tokens only).
+- **`/mockup`**: when a direction is the owner's to choose (two good ways, a cut to the design system, a
+  screen a spec only describes), the options are shown rather than described: on the live page with
+  each option's styles injected for the screenshot only, or as one page with the options side by side,
+  made with the project's tokens and content. The owner picks; the answer is a decision.
+
 ## 0.4.0 — 2026-11-26
 
 One decisions file per project stopped working once several sessions ran on branches at once
