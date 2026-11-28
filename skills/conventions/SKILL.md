@@ -230,6 +230,9 @@ level ("Review levels", below):
   the session writes the docs, and no code changes until it reports. Real findings are fixed in the
   session; the ones that are not go to the Handoff with the reason.
 
+A phase with a user interface may also get a **design review** ("Design reviews", below), before the
+diff review, because its fixes change the diff.
+
 ## Review levels
 
 A review is worth its wait only where a mistake would cost more than the wait. Each phase gets one
@@ -274,6 +277,34 @@ What the subagent is told:
 - **Deep**: the session's model and no limit on reads; it checks claims against the code and its
   dependencies, and a diff review may run the tests. Claude Code's own `/code-review`, when it exists,
   can be the Deep diff review.
+
+## Design reviews
+
+A senior designer's look at what a phase built, by a fresh subagent (`/design-review`, which holds the
+how): it scores nine categories out of 10, names the findings that matter with a fix each, and looks
+again after the fixes. **Approved** means every category at 8 or more and no must fix left; at most
+three rounds, then the owner decides what is left. The stance is "reduce to the max": the project's own
+design direction where it has one, otherwise Swiss defaults (few sizes, two weights, one family, one
+spacing scale, nothing without a job). A cut to the project's design system itself is the owner's
+decision, never made inside a phase.
+
+Each phase with a user interface gets a design level of its own, apart from its review level: a risky
+migration needs a deep review and no design review, a new landing page the opposite.
+
+| Level | When | What the reviewer sees | Each round |
+|---|---|---|---|
+| **None** | No visible change, or one built from the project's parts as they are: a column in an existing table, a field in an existing form, a copy change. | nothing; the session looks itself, at phone width too | — |
+| **Light** | A new screen or a visible change made from the existing parts and tokens: a list page, a dialog, a settings form. | the screens it changed, their main states, at phone and desktop width; at most five findings | about 5–10 minutes |
+| **Deep** | A new look: a site's first screens, a redesign, a new design system or a part of one, a landing page. Or the screens the product is judged by: the home page, sign-up, checkout, the first screen after login, a mail many people get. | every screen and state the phase touches, at phone, tablet and desktop width, dark and each locale where the project has them; at most ten findings | about 10–20 minutes |
+
+`/phases` proposes the level with the phases, the plan's first lines confirm it, and the phase doc
+carries it as `**Design review**`; the owner's word overrules, and unsure between two levels means asking
+once, as for reviews. The review runs in the build session, after the tasks and before the diff review,
+and the phase's criteria hold one line for it.
+
+A point that needs the owner's direction (two good ways, a cut to the system, a screen a spec only
+describes) is shown, not described: `/mockup` makes the options with the project's own tokens and
+content, on the live page where it can, and the owner picks one; the answer is a decision.
 
 ## Writing for the owner
 

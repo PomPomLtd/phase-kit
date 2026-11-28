@@ -33,7 +33,8 @@ catch (conventions, "Two lanes") gets that said and `/quick` offered instead.
    (AskUserQuestion). Ask about: who it is for and what they do today; what "done" looks like;
    what must never happen; data and privacy; the screens; what already exists; money, mail,
    accounts and other things that touch the world; dates. Stop interviewing when a new question
-   would not change the build.
+   would not change the build. A screen whose look is the owner's choice and hard to put in words can
+   be shown as options (`/mockup`), and only when that helps.
 3. **Write** `docs/specs/<initiative>.md` from the template, status `draft`, sized to the work: a
    small initiative is a page, and a section that does not apply is left out (the others keep their
    numbers). Decisions the owner took in the interview go into §3 **and** the decisions file,

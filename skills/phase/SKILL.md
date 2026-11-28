@@ -49,14 +49,16 @@ Status `in progress` → an earlier session's plan was approved (it is in the Ta
 in older docs): resume at the first open task and say so. Otherwise **enter plan mode**, even when the
 doc looks complete, and plan this phase only, inside its Out of scope. The doc's Tasks are the plan's
 steps: do not copy them out. The plan says what the owner will see at the end, what has changed since
-the doc was written, what you would do differently, any open choice, and what the owner will have to
-do and when, as one bundle (conventions, "The owner's steps"). Written for the owner: outcomes first,
+the doc was written, what you would do differently, any open choice, and what the owner will have to do
+and when, as one bundle (conventions, "The owner's steps"). Written for the owner: outcomes first,
 files second. Before it goes to the owner, pick the phase's review level (conventions, "Review levels")
-and act on it; the level also sets the plan's length. A clear plan with little at stake is a dozen
-lines, has no review and goes straight to the owner. The owner's approval is the go for code; it is
-not a go for deploying, sending or deleting anything. Questions on the way go through AskUserQuestion
-with options and a recommendation. Record the approval by correcting the doc's Tasks where the plan
-differs, not with a copy of the plan, add the `**Review level**` line, and set the row to `in progress`.
+and act on it; the level also sets the plan's length. A phase with a user interface also gets a design
+level (conventions, "Design reviews"), named on the line under the review level. A clear plan with
+little at stake is a dozen lines, has no review and goes straight to the owner. The owner's approval is
+the go for code; it is not a go for deploying, sending or deleting anything. Questions on the way go
+through AskUserQuestion with options and a recommendation. Record the approval by correcting the doc's
+Tasks where the plan differs, not with a copy of the plan, add the `**Review level**` line (and
+`**Design review**`), and set the row to `in progress`.
 
 ## Step 3 — Build
 
@@ -70,13 +72,14 @@ a session is split, and the split recorded.
 
 ## Step 4 — Verify
 
-Tick each acceptance criterion **in the doc** with its evidence (the conventions' "Evidence"), and
-make sure the doc's verify command exists and fails when it should.
-Where the phase has a user interface, run the app (the Workflow section's run line) and look at
-it, on a phone-sized window too, before ticking; a screenshot is evidence. Run the diff review at the
-phase's level; fix what is real. Whatever only the owner can do or judge goes to "Your turn", with
-every step written the way the conventions' "The owner's steps" asks, and the status becomes
-`awaiting <Owner>` rather than `verified`.
+Tick each acceptance criterion **in the doc** with its evidence (the conventions' "Evidence"), and make
+sure the doc's verify command exists and fails when it should. Where the phase has a user interface,
+run the app (the Workflow section's run line) and look at it, on a phone-sized window too, before
+ticking; a screenshot is evidence. Then the design review at the phase's design level
+(`/design-review`), its rounds included, and after it the diff review at the phase's review level, so
+that it sees the design fixes too; fix what is real. Whatever only the owner can do or judge goes to
+"Your turn", with every step written the way the conventions' "The owner's steps" asks, and the status
+becomes `awaiting <Owner>` rather than `verified`.
 
 ## Step 5 — Close out and stop
 

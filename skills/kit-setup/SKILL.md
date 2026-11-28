@@ -6,9 +6,9 @@ argument-hint: "[owner name]"
 
 # /kit-setup — the workflow in this project
 
-Goal: after this, `/spec`, `/phases`, `/phase`, `/handoff`, `/progress`, `/backlog` and `/quick` know
-where everything is, and the owner knows what happened. Load `phase-kit:conventions` and
-`phase-kit:templates` with the Skill tool first.
+Goal: after this, `/spec`, `/phases`, `/phase`, `/handoff`, `/progress`, `/backlog`, `/quick`,
+`/design-review` and `/mockup` know where everything is, and the owner knows what happened. Load
+`phase-kit:conventions` and `phase-kit:templates` with the Skill tool first.
 
 ## 1. Look before writing
 
@@ -25,6 +25,9 @@ where everything is, and the owner knows what happened. Load `phase-kit:conventi
 - How is the project run and checked? Read `package.json` scripts (or the Makefile, `pyproject`,
   whatever is there) for lint, typecheck, test, build, dev. An empty folder has none yet: the
   checks line then says "none yet; Phase 0 adds them".
+- Does it have a user interface, and where is its design written down? The tokens (a CSS `@theme` or
+  custom properties, `tailwind.config.*`, `tokens.ts` or `.json`), a design spec or `DESIGN.md`, a
+  `/styleguide` page, design decisions, a script that takes screenshots, a check for hard-coded values.
 - Who is the owner? The argument, else `git config user.name`, else ask. One first name is enough.
 - Decisions: a new project gets them per initiative (the conventions' Decisions). An existing
   `DECISIONS.md` with entries means one file so far: ask whether to move to per initiative
@@ -47,16 +50,18 @@ For a project without its own layout, create (skipping any file that exists):
   `{{INITIATIVE}}` filled in. An existing `CHANGELOG.md` is left alone. Per initiative,
   `docs/decisions/` comes with each initiative's first decision; `docs/DECISIONS.md` holds the
   rulings that belong to no initiative.
-- `CLAUDE.md`: append the Workflow section from the `claude-md-section` template with every
-  `{{…}}` filled: `{{CHECKS}}` as the commands in the order lint → typecheck → test → build;
-  `{{RUN}}` the dev command and address; `{{DEPLOY}}` how and who says go (unknown → "not set up
-  yet; decided in Phase 0"); `{{BRANCHING}}` one of `main directly`, `phase branches, merged on
-  the owner's go`, `phase branches and pull requests` (recommend phase branches wherever a push
-  to `main` deploys; pull requests where the project is on GitHub and `gh` is installed; see the
-  conventions' "Branches, reviews and pull requests"); `{{DECISIONS}}` the layout from §1, its
-  paths and ids written out. No `CLAUDE.md` → create one with a one-line project description on
-  top and the section. Keep the whole file under 200 lines; the section is the rules, not a
-  tutorial.
+- `CLAUDE.md`: append the Workflow section from the `claude-md-section` template with every `{{…}}`
+  filled: `{{CHECKS}}` as the commands in the order lint → typecheck → test → build; `{{RUN}}` the dev
+  command and address; `{{DESIGN}}` where the tokens and the design direction live, the styleguide and
+  the screenshot command if any ("no user interface", or for a new project "none yet; Phase 0 sets the
+  tokens; until then the design review's defaults: reduce to the max"); `{{DEPLOY}}` how and who says
+  go (unknown → "not set up yet; decided in Phase 0"); `{{BRANCHING}}` one of `main directly`, `phase
+  branches, merged on the owner's go`, `phase branches and pull requests` (recommend phase branches
+  wherever a push to `main` deploys; pull requests where the project is on GitHub and `gh` is
+  installed; see the conventions' "Branches, reviews and pull requests"); `{{DECISIONS}}` the layout
+  from §1, its paths and ids written out. No `CLAUDE.md` → create one with a one-line project
+  description on top and the section. Keep the whole file under 200 lines; the section is the rules,
+  not a tutorial.
 
 For a project with its own layout, write only the Workflow section, with the real paths (for
 example specs `_SPECS/<name>-spec.md`, phases `_SPECS/tasks/<initiative>/`), and create only the

@@ -6,12 +6,12 @@ user-invocable: false
 
 # phase-kit templates
 
-Each block below is one file. Placeholders: `{{OWNER}}` (first name), `{{OWNER_UPPER}}`,
-`{{DATE}}` (today, `YYYY-MM-DD`), `{{INITIATIVE}}` (slug), `{{TITLE}}`, `{{ID}}`, and in the
-CLAUDE.md section `{{CHECKS}}`, `{{RUN}}`, `{{DEPLOY}}`, `{{BRANCHING}}`, `{{DECISIONS}}` (one of the
-conventions' two layouts, its paths and ids written out). Lines in parentheses
-or starting with "…" are guidance to replace, not text to keep. Write the file with every
-placeholder filled; never leave a `{{…}}` behind.
+Each block below is one file. Placeholders: `{{OWNER}}` (first name), `{{OWNER_UPPER}}`, `{{DATE}}`
+(today, `YYYY-MM-DD`), `{{INITIATIVE}}` (slug), `{{TITLE}}`, `{{ID}}`, and in the CLAUDE.md section
+`{{CHECKS}}`, `{{RUN}}`, `{{DESIGN}}`, `{{DEPLOY}}`, `{{BRANCHING}}`, `{{DECISIONS}}` (one of the
+conventions' two layouts, its paths and ids written out). Lines in parentheses or starting with "…"
+are guidance to replace, not text to keep. Write the file with every placeholder filled; never leave a
+`{{…}}` behind.
 
 ## `claude-md-section` → appended to `CLAUDE.md`
 
@@ -21,8 +21,10 @@ placeholder filled; never leave a `{{…}}` behind.
 This project is built in phases from written specs with the phase-kit skills: `/spec` (write or
 revise a spec with the owner), `/phases` (slice a confirmed spec into one-session phase docs),
 `/phase <id>` (one build session = one phase), `/handoff` (close a session), `/progress` (where
-things stand), `/backlog` (park an idea), `/quick` (a small change now, without the above). The
-vocabulary (statuses, decision ids, what each file is for) is the kit's `conventions` skill.
+things stand), `/backlog` (park an idea), `/quick` (a small change now, without the above),
+`/design-review` (a senior designer's look at what was built), `/mockup` (design options to choose
+from). The vocabulary (statuses, decision ids,
+what each file is for) is the kit's `conventions` skill.
 
 - **Owner**: {{OWNER}} — decides, signs off, and does what only a person can (the "Your turn"
   lists). Never deploy, send, publish or delete without the owner's explicit go in the session.
@@ -33,6 +35,7 @@ vocabulary (statuses, decision ids, what each file is for) is the kit's `convent
 - **Default initiative**: `{{INITIATIVE}}` (used when a command names none).
 - **Checks**, green before every commit and at every close-out: {{CHECKS}}
 - **Running the app**: {{RUN}}
+- **Design**: {{DESIGN}}
 - **Deploy**: {{DEPLOY}}
 - **Branches**: {{BRANCHING}}
 - **Decisions**: {{DECISIONS}}
@@ -203,6 +206,8 @@ the first task" until it exists).
 **Read first**: (the spec sections it implements, and the code it touches: real files or folders,
 or "the project is empty").
 **Review level**: (added when the plan is approved: none, light or deep, and why.)
+**Design review**: (a phase with a user interface: none, light or deep, and why; otherwise leave the
+line out.)
 
 ## Goal
 
@@ -224,6 +229,8 @@ What must be true, each with how it will be proved (a test by name, a walk-throu
 Tick each with its evidence, in a line.
 
 - [ ] …
+- [ ] (Design review light or deep:) The design review approves (every category 8 or more, no must
+      fix), or the owner decided what is left.
 - [ ] The project's checks are green (CLAUDE.md › Workflow › Checks).
 
 ## Your turn

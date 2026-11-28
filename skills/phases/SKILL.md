@@ -30,9 +30,10 @@ skill writes documents only.
    tests, build), a first deploy or run, the Workflow section's `{{CHECKS}}` / `{{RUN}}` /
    `{{DEPLOY}}` lines filled in. Fewer is better: two to six phases is usual, one is fine, more
    than eight means the spec is two initiatives.
-3. Propose the table (id, name, goal in one line, depends on, sessions) and the order **before
-   writing the docs**; take the owner's changes. If any slicing choice is a real decision (what
-   comes first, what is left out), it goes to the initiative's decisions file.
+3. Propose the table (id, name, goal in one line, depends on, sessions, and the design level of each
+   phase with a user interface: conventions, "Design reviews") and the order **before writing the
+   docs**; take the owner's changes. If any slicing choice is a real decision (what comes first, what
+   is left out), it goes to the initiative's decisions file.
 
 ## Write
 
@@ -45,8 +46,11 @@ skill writes documents only.
   sections it names can build the phase, so point at the spec instead of retelling it. **Read first**
   names the real files. Tasks are concrete and checkable. Out of scope names where each thing went.
   Acceptance criteria are the goal made checkable, each independently, each naming its proof (a test,
-  a walk-through). "Your turn" is written for the owner, with exact commands and clicks wherever they
-  are already known (conventions, "The owner's steps"). Handoff is empty.
+  a walk-through). A phase with a user interface carries its `**Design review**` line (the level and
+  why), and at light or deep the criterion "The design review approves (every category 8 or more, no
+  must fix), or the owner decided what is left". "Your turn" is written for the owner, with exact
+  commands and clicks wherever they are already known (conventions, "The owner's steps"). Handoff is
+  empty.
 - Phase ids `0`, `A`, `B`, …; slugs short and lower-case.
 
 Then say, in plain words, what was written and that the next step is `/phase <initiative> 0`.

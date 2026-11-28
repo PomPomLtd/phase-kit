@@ -27,10 +27,10 @@ The first two always. The rest only when there is something to add; do not open 
 
 1. **The phase doc**: Status (`in progress` / `built` / `awaiting <Owner>`, with the date), the
    criteria ticked with evidence, and the **Handoff** section, about 10–20 lines (review level None: a
-   few): what was built and where it lives, what was decided (with `D-` ids), what was left out and
-   where it went, what the next session must know (gotchas, a command that must run first, a half-done
-   thing). Not a retelling of the diff; commands for the owner go in "Your turn". Newest session first
-   when there are several.
+   few): what was built and where it lives, what was decided (with `D-` ids), the design review's
+   result in a line or two, what was left out and where it went, what the next session must know
+   (gotchas, a command that must run first, a half-done thing). Not a retelling of the diff; commands
+   for the owner go in "Your turn". Newest session first when there are several.
 2. **PROGRESS.md**: the row; **Next** in one sentence (the next open task of this phase, or the next
    phase); a log entry on top, dated, up to three lines, pointing at the doc's Handoff; open items
    that came up. Over about 400 lines → move the oldest log entries to `PROGRESS-archive.md`
@@ -46,7 +46,7 @@ The first two always. The rest only when there is something to add; do not open 
 7. **The spec**, where the phase departed from it: correct the spec and cite the `D-` entry, so
    the next phase is built from a spec that matches the product.
 8. `CLAUDE.md` where the project's shape changed (a new check, a new run command, a rule learned
-   the hard way). Keep it under 200 lines.
+   the hard way, the Design line a design review had to look for). Keep it under 200 lines.
 
 ## 3. Git
 
