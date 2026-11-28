@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: A senior designer's review of what was built, with fresh eyes, in rounds until it is good. A subagent that knows nothing of the session looks at the rendered screens, measures them and reads the design tokens. It scores each category out of 10 (hierarchy, typography, rhythm and white space, composition, colour, the design system, states, content, accessibility), names the points that matter most with a fix for each, and looks again after the fixes until every category reaches 8. Use at a phase's design review, or when the user asks for a design review or critique, or for the UI to be looked at the way a designer would.
+description: A senior designer's review of what was built, with fresh eyes, in rounds until it is good. A subagent that knows nothing of the session looks at the rendered screens, measures them and reads the design tokens. It scores each category out of 10 (character, hierarchy, typography, rhythm and white space, composition, colour, the design system, states, content, accessibility), names the points that matter most with a fix for each, and looks again after the fixes until every category reaches 8. Use at a phase's design review, or when the user asks for a design review or critique, or for the UI to be looked at the way a designer would.
 argument-hint: "[light|deep] [pages, URLs or screens]"
 ---
 
@@ -12,9 +12,10 @@ what the Design line would say (step 1) and carry on.
 
 The session that built a screen is the worst judge of it: it knows what it meant. So the reviewer is a
 subagent that never saw the build, and it gets the screens, the numbers and the project's design rules,
-not the reasons. The stance is **reduce to the max**: the project's own design direction where it has
-one, otherwise the reviewer's Swiss defaults (few sizes, few weights, one family, one spacing scale,
-nothing without a job).
+not the reasons. The stance is **reduce to the max**: the fewest means for the most effect, not the
+fewest means. The project's own design direction where it has one, otherwise the reviewer's Swiss
+defaults (few sizes far apart, few weights, one family, one spacing scale, nothing without a job).
+Reduced is not default: a tidy screen that could be anyone's is not approved.
 
 ## 0. Level and screens
 
@@ -78,7 +79,10 @@ its own view; that is the point.
 ## 3. Rounds until it is good
 
 1. **Read the report.** Must fix and should fix inside the phase's scope: fix them, the checks still
-   green. Consider: fix when cheap and in line with the direction; otherwise note it.
+   green. Consider: fix when cheap and in line with the direction; otherwise note it. When a fix takes
+   something away, give its job to what stays (a bigger step in scale, the accent at full strength,
+   more room around the one important thing), so the screen gets stronger, not plainer; where the
+   project designs with the `frontend-design` skill, use it for these fixes too.
 2. **Not fixed here**:
    - a change to the design system itself (a token, a size, a cut to the scale), to the spec or to a
      recorded decision → the owner decides; it goes to them with the reviewer's reason;

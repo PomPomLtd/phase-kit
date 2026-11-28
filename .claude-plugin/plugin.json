@@ -1,7 +1,7 @@
 {
   "name": "phase-kit",
   "displayName": "Phase kit",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Build software in phases from written specs: /spec writes the spec with you, /phases slices it into one-session phase docs, /phase runs one build session (orient, plan mode, build, verify, hand off), /handoff closes a session, /progress says where things stand, /backlog parks an idea, /quick does a small change without the ceremony, /design-review has a senior designer score and critique the screens in rounds until they are good, /mockup shows design options to choose from. Every decision is written down; nothing is built from an unconfirmed spec.",
   "author": {
     "name": "Sam Beatty",

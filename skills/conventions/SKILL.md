@@ -281,12 +281,14 @@ What the subagent is told:
 ## Design reviews
 
 A senior designer's look at what a phase built, by a fresh subagent (`/design-review`, which holds the
-how): it scores nine categories out of 10, names the findings that matter with a fix each, and looks
-again after the fixes. **Approved** means every category at 8 or more and no must fix left; at most
-three rounds, then the owner decides what is left. The stance is "reduce to the max": the project's own
-design direction where it has one, otherwise Swiss defaults (few sizes, two weights, one family, one
-spacing scale, nothing without a job). A cut to the project's design system itself is the owner's
-decision, never made inside a phase.
+how): it scores ten categories out of 10, Character among them, names the findings that matter with a
+fix each, and looks again after the fixes. **Approved** means every category at 8 or more and no must
+fix left; at most three rounds, then the owner decides what is left. The stance is "reduce to the max":
+the fewest means for the most effect, so what stays works at full strength (scale, space, a chosen
+typeface, colour used with conviction) and a tidy screen without character is not approved. The
+project's own design direction where it has one, otherwise Swiss defaults (few sizes far apart, two
+weights, one family, one spacing scale, nothing without a job). A cut to the project's design system
+itself is the owner's decision, never made inside a phase.
 
 Each phase with a user interface gets a design level of its own, apart from its review level: a risky
 migration needs a deep review and no design review, a new landing page the opposite.

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.5.1 — 2026-11-28
+
+The first design review's "after" was correct and plain: Georgia, black on white, underlined links,
+hairline rules. Sam: it "looks super basic and almost unstyled", though "defo going in the right
+direction". Every category rewarded taking away, and none asked whether the screen looked like anyone in
+particular.
+
+- **A tenth category, Character**: does the screen look like its subject and nobody else, with one
+  memorable thing? A screen that could pass for a template or for browser defaults scores 6 at most, so
+  it is not approved, however tidy.
+- **Reduce to the max, restated**: the fewest means for the most effect. What is taken away hands its job
+  to what stays: big steps in scale, a typeface chosen for the subject, colour used with conviction,
+  room around the one important thing. A finding that removes something says what carries its job.
+- **No direction in the project**: the reviewer proposes one for the owner with two options instead of
+  falling back to plain, and the session's fixes make the screen stronger, not plainer.
+
 ## 0.5.0 — 2026-11-28
 
 Screens were judged by the session that built them, which knows what it meant and sees what it

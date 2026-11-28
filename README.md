@@ -71,14 +71,15 @@ Claude's normal behaviour.
 A phase that builds screens ends with a senior designer looking at them: a fresh Claude that never saw
 them being made. It opens the pages at phone and desktop width, measures what they really render (how
 many type sizes and weights, which gaps are off the spacing grid, which edges miss each other by two
-pixels, line lengths, contrast, tap targets) and reads the project's design tokens. Then it scores nine
-categories out of 10 and names the few points that matter, each with its fix:
+pixels, line lengths, contrast, tap targets) and reads the project's design tokens. Then it scores ten
+categories out of 10, character among them, and names the few points that matter, each with its fix:
 
 ```
 Design review: round 1 of 3, light. Another round.
 
 | Category               | Score | In a line                                  |
 |------------------------|-------|--------------------------------------------|
+| Character              |   6   | tidy, but anyone's: a fallback serif       |
 | Hierarchy and priority |   8   | the headline reads first, then the button  |
 | Typography             |   6   | 17 and 19 px body, 6% apart                |
 | Rhythm and white space |   7   | section gaps 40, 48 and 56 px              |
@@ -89,10 +90,13 @@ Must fix
 ```
 
 Claude fixes them and the same designer looks again, until every category is at 8 or more with no
-must-fix left. After three rounds you decide what is left. The stance is **reduce to the max**: your
-project's own design system where it has one, otherwise Swiss defaults (four sizes at most, two
-weights, one family, one spacing scale, nothing without a job). A cut to your design system itself is
-proposed to you, never made inside a phase.
+must-fix left. After three rounds you decide what is left. The stance is **reduce to the max**: the
+fewest means for the most effect. What stays works at full strength (big steps in scale, a typeface
+chosen for the subject, colour used with conviction, room around the one important thing), so a tidy
+page that could be anyone's is not approved. Your project's own design system where it has one,
+otherwise Swiss defaults (four sizes at most and far apart, two weights, one family, one spacing scale,
+nothing without a job). A cut to your design system itself is proposed to you, never made inside a
+phase.
 
 Each phase with screens gets a design level, set when the phases are written and named in the plan:
 **none** (nothing new to look at), **light** (a new screen from existing parts: the main screens at

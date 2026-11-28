@@ -271,6 +271,26 @@ looked at.
   outside its design system (its lint holds), seven literal paddings and frames in the reports screens,
   and its seven text styles at five sizes. Shots on a Mac are untested.
 
+**Your verdict, and 0.5.1 (28 Nov, evening)**: on the test page's approved "after": "looks super basic
+and almost unstyled", though "defo going in the right direction". It was Georgia, black on white,
+underlined links and hairline rules at a 2× scale, which is the broadsheet look the frontend-design
+skill lists as a generic default. Every category had rewarded taking away, and none asked whether the
+page looked like anyone in particular. Anthropic's harness article had weighted originality above
+craft for this reason. So 0.5.1 adds **Character** as a tenth category, capped at 6 for anything that
+could pass for a template or browser defaults, and restates the stance: the fewest means for the most
+effect, with what is taken away handing its job to what stays (scale that grows with the room, a
+chosen typeface, colour used as a field).
+
+- **The new reviewer on the old "after"**: Character 4, "the broadsheet look"; it proposed two
+  directions from the subject (a price list on an orange field, or the workshop's own photo).
+- **The whole loop again from the messy start**: approved in round 2 in about three minutes, Character
+  4 → 8. An orange band with a large black grotesk headline and one black button: reduced, and its own.
+  On desktop the headline was still 3× the body in a third of the width, which led to the line that
+  scale grows with the room.
+- **Once more with that line**: approved in round 3, 206 seconds in all. A 112 px white headline across
+  a burnt-orange field on desktop (39 px on a phone), one typeface, three sizes, one black action. The
+  session also cut "oder am Telefon" from the copy because the page gives no number, and said so.
+
 **Left out on purpose**: a pixel comparison against a mockup (faros has one; it belongs to the project);
 axe and Lighthouse (the projects that use them run them in their own checks); a design gate in CI (the
 review is judgement; the checks stay the projects').
