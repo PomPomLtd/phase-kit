@@ -101,7 +101,7 @@ its own view; that is the point.
   categories 8 or more, typography 6 → 9; 7 findings fixed, 1 to the owner, 1 to the backlog"), and two
   or three lines in the Handoff. Not the report.
 - **The owner**: the last round's score table, the before and after of the main screen at phone width
-  (sent as files where the session can, otherwise the paths), and what waits on them.
+  (shown the way `/mockup` shows its options), and what waits on them.
 - **Shots stay out of the repository** unless the project keeps its own.
 - **Without a phase** (asked for directly, on an existing site): the report comes first, and nothing is
   changed until the owner says what to fix: now (as `/quick`, or the loop above), as a phase, or

@@ -42,8 +42,11 @@ Look at what you made before showing it. A mockup with a mistake in it decides t
 ## 3. Show it and ask
 
 - **Show**: through the Artifact tool where the session has one; otherwise send the HTML file or the
-  shots as files (SendUserFile, the HTML rendered); otherwise give the paths. One message: the
-  question, the options with their trade-offs, the recommendation.
+  shots as files (SendUserFile, the HTML rendered). Where neither works (a session that cannot place
+  files) and the owner reaches the machine over a private network, serve the folder on a free port
+  (`python3 -m http.server <port> --bind 0.0.0.0 --directory <folder>`, as a background job that
+  stops itself) and give the address; only then the paths. One message: the question, the options with
+  their trade-offs, the recommendation.
 - **Ask**: one AskUserQuestion, an option for each, the recommendation first, with a preview where
   the tool shows one.
 - **Record**: the answer is a decision (the Workflow's Decisions line says where), naming the mockup;
